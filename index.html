@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christopher Tjiattas — Claymorphism Career Dashboard</title>
+  <meta name="description" content="Static claymorphism dashboard summarizing Christopher Tjiattas' background, experience, skills, and education from LinkedIn profile data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e9edf5;
+      --bg-accent: #dde4ef;
+      --surface: #edf1f8;
+      --surface-2: #e3e9f3;
+      --text: #25324a;
+      --muted: #5e6c86;
+      --primary: #5f7fd6;
+      --primary-soft: #d8e2ff;
+      --secondary: #89b8a5;
+      --secondary-soft: #d9f1e7;
+      --accent: #f2bf94;
+      --accent-soft: #fde7d4;
+      --shadow-dark: #c9d1df;
+      --shadow-light: #ffffff;
+      --shadow-pressed-dark: inset 8px 8px 16px #cbd3e1;
+      --shadow-pressed-light: inset -8px -8px 16px #ffffff;
+      --shadow-raised: 14px 14px 28px var(--shadow-dark), -14px -14px 28px var(--shadow-light);
+      --shadow-soft: 10px 10px 20px var(--shadow-dark), -10px -10px 20px var(--shadow-light);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --max-width: 1320px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.9), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(137,184,165,0.12), transparent 28%),
+        linear-gradient(135deg, var(--bg), var(--bg-accent));
+      color: var(--text);
+    }
+
+    a { color: inherit; }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .clay {
+      background: linear-gradient(145deg, var(--surface), var(--surface-2));
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-raised);
+    }
+
+    .clay-soft {
+      background: linear-gradient(145deg, #eef2f9, #e2e8f2);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .pressed {
+      background: linear-gradient(145deg, #e4eaf3, #f1f5fb);
+      box-shadow: var(--shadow-pressed-dark), var(--shadow-pressed-light);
+      border-radius: var(--radius-lg);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, var(--primary-soft), #f6f8ff);
+      box-shadow: 8px 8px 16px #ccd4e1, -8px -8px 16px #ffffff;
+      color: var(--primary);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.1rem;
+    }
+
+    .topbar-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-decoration: none;
+      background: linear-gradient(145deg, #edf2fa, #e1e7f1);
+      box-shadow: 7px 7px 14px #c9d1df, -7px -7px 14px #ffffff;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.04;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--primary);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      color: var(--primary);
+      background: linear-gradient(145deg, #f4f7ff, #dce5ff);
+      box-shadow: 6px 6px 12px #c8d0de, -6px -6px 12px #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin: 16px 0 0;
+      max-width: 72ch;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .profile-card {
+      padding: 22px;
+    }
+
+    .profile-card h2,
+    .section-title {
+      margin: 0 0 10px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.05rem;
+    }
+
+    .role {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .location,
+    .small-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(145deg, #eef3fb, #dde4ef);
+      box-shadow: 6px 6px 12px #cbd2df, -6px -6px 12px #ffffff;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      padding: 20px 18px;
+      text-align: left;
+    }
+
+    .metric-value {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .metric-label {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #eef2f9, #e1e8f2);
+      box-shadow: 8px 8px 16px #ccd4e1, -8px -8px 16px #ffffff;
+    }
+
+    .timeline-year {
+      padding: 12px 10px;
+      border-radius: 18px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--primary);
+      background: linear-gradient(145deg, #f5f7ff, #dce4f6);
+      box-shadow: inset 5px 5px 10px #d0d7e5, inset -5px -5px 10px #ffffff;
+    }
+
+    .timeline-item h3 {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    .timeline-item p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+
+    .timeline-item ul {
+      margin: 12px 0 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.92rem;
+    }
+
+    .stack {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .skill-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .bar {
+      height: 14px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(145deg, #dbe2ef, #f5f8ff);
+      box-shadow: inset 5px 5px 10px #cfd6e3, inset -5px -5px 10px #ffffff;
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--primary), #8ea7ea);
+      box-shadow: 3px 3px 8px rgba(95, 127, 214, 0.32);
+    }
+
+    .mini-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .list-card {
+      padding: 18px;
+    }
+
+    .list-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .education-item,
+    .focus-item {
+      padding: 16px;
+      border-radius: 18px;
+      margin-top: 14px;
+      background: linear-gradient(145deg, #edf2fa, #e1e7f1);
+      box-shadow: 7px 7px 14px #cbd3e0, -7px -7px 14px #ffffff;
+    }
+
+    .education-item strong,
+    .focus-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .quote {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-left: 0;
+      color: var(--text);
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .footer {
+      padding: 18px 22px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 1120px) {
+      .metrics { grid-template-columns: repeat(3, 1fr); }
+      .grid, .hero { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .page { padding: 16px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .timeline-item { grid-template-columns: 1fr; }
+      .topbar { padding: 14px 16px; }
+      .hero, .panel { padding: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="topbar clay-soft" aria-label="Dashboard header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CT</div>
+        <div>
+          <div>Claymorphism Career Dashboard</div>
+          <div class="small-note">Static profile summary built from LinkedIn PDF data</div>
+        </div>
+      </div>
+      <div class="topbar-links">
+        <a class="chip" href="./index.html">Clay</a>
+        <a class="chip" href="./swiss-modernism-2.0.html">Swiss</a>
+        <a class="chip" href="./sci-fi-hud.html">Sci-Fi</a>
+        <a class="chip" href="https://www.linkedin.com/in/christophertjiattas" target="_blank" rel="noreferrer">LinkedIn Profile</a>
+        <span class="chip">Bentonville, Arkansas</span>
+        <span class="chip">MBA • Strategy • Asset Modernization</span>
+      </div>
+    </section>
+
+    <section class="hero clay" aria-label="Profile overview">
+      <div>
+        <span class="eyebrow">Strategy • Facilities • Transformation</span>
+        <h1>
+          Christopher Tjiattas
+          <span>Career Dashboard</span>
+        </h1>
+        <p>
+          Strategy &amp; Planning Leader for asset modernization across retail facilities, real estate operations, enterprise governance,
+          and digital transformation. Built at the intersection of business strategy, engineering, facilities, and technology, this profile
+          reflects a career focused on turning complex physical asset environments into scalable roadmaps, measurable business outcomes,
+          and resilient operating models.
+        </p>
+        <div class="tag-list" aria-label="Core themes">
+          <span class="tag">Business Strategy</span>
+          <span class="tag">Asset Digitization</span>
+          <span class="tag">Retail Facilities</span>
+          <span class="tag">Governance Models</span>
+          <span class="tag">Portfolio Leadership</span>
+          <span class="tag">Operational Resilience</span>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <article class="profile-card pressed">
+          <h2>Current Role</h2>
+          <div class="role">Senior Manager, Business Strategy — Facility Assets Digital Enablement</div>
+          <div class="location">Walmart • May 2025 – Present • Bentonville, AR</div>
+          <div class="tag-list">
+            <span class="tag">211+ Asset Types</span>
+            <span class="tag">Responsible AI Planning</span>
+            <span class="tag">Cross-Functional Governance</span>
+          </div>
+        </article>
+
+        <article class="profile-card clay-soft">
+          <h2>Professional Positioning</h2>
+          <div class="small-note">
+            A strategic operator with technical fluency: comfortable shaping roadmaps, business cases, and executive alignment while also
+            understanding engineering, cybersecurity, procurement, facilities operations, and implementation realities.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Impact metrics">
+      <article class="metric-card clay-soft"><div class="metric-value">20+</div><div class="metric-label">Years spanning engineering, controls, program leadership, and strategy</div></article>
+      <article class="metric-card clay-soft"><div class="metric-value">$50M</div><div class="metric-label">Annual global facilities technology portfolio managed at District Control Systems</div></article>
+      <article class="metric-card clay-soft"><div class="metric-value">195</div><div class="metric-label">Countries supported across U.S. Department of State modernization programs</div></article>
+      <article class="metric-card clay-soft"><div class="metric-value">40</div><div class="metric-label">Active projects across 38 nations within a complex global portfolio</div></article>
+      <article class="metric-card clay-soft"><div class="metric-value">300+</div><div class="metric-label">Facilities referenced in large-scale building management systems support work</div></article>
+      <article class="metric-card clay-soft"><div class="metric-value">211+</div><div class="metric-label">Asset types in Walmart/Sam’s Club roadmap for facilities digital enablement</div></article>
+    </section>
+
+    <section class="grid" aria-label="Main content">
+      <div>
+        <article class="panel clay">
+          <h2 class="section-title">Career Timeline</h2>
+          <div class="small-note">A progression from controls and engineering into enterprise strategy, modernization, and portfolio governance.</div>
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="timeline-year">2025+</div>
+              <div>
+                <h3>Walmart — Senior Manager, Business Strategy</h3>
+                <p>Leading strategy for digital transformation of general merchandising assets across Walmart and Sam’s Club.</p>
+                <ul>
+                  <li>Driving asset digitization roadmap across 211+ asset types.</li>
+                  <li>Building governance across operations, compliance, legal, procurement, cybersecurity, and IT.</li>
+                  <li>Advancing data, automation, and responsible AI planning for facilities services.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-year">2016–2025</div>
+              <div>
+                <h3>District Control Systems LLC — Program Manager</h3>
+                <p>Led modernization planning and governance for a global facilities technology portfolio supporting the U.S. Department of State.</p>
+                <ul>
+                  <li>Scaled portfolio from $2M to $50M with structured prioritization and business case rigor.</li>
+                  <li>Oversaw 40 active projects in 38 nations across a 195-country support footprint.</li>
+                  <li>Standardized fragmented environments into secure, supportable, analytics-ready systems.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-year">2014–2016</div>
+              <div>
+                <h3>NVE, Inc. — BAS Subject Matter Expert</h3>
+                <p>Co-led an O&amp;M program supporting building management systems for 300+ facilities across 180 cities worldwide.</p>
+                <ul>
+                  <li>Created repeatable program standards, QA/QC approaches, and implementation templates.</li>
+                  <li>Managed 20+ projects across four continents.</li>
+                  <li>Delivered technical training for hundreds of Department of State personnel.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-year">2014–2016</div>
+              <div>
+                <h3>Tjiattas Consulting — Project Manager</h3>
+                <p>Ran independent delivery work across product launches, nonprofit process improvement, and remote collaboration systems.</p>
+                <ul>
+                  <li>Managed a Gates Foundation-funded parent-teacher engagement platform from scoping through testing.</li>
+                  <li>Applied Agile and Waterfall delivery models across distributed teams.</li>
+                  <li>Introduced practical digital workflow tools for remote execution.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-year">2008–2014</div>
+              <div>
+                <h3>URS • Pepco Energy • Schneider Electric</h3>
+                <p>Built the engineering and controls foundation: HVAC, SCADA, commissioning, controls design, automation networks, and project delivery.</p>
+                <ul>
+                  <li>Helped launch a new commissioning department at Pepco Energy Services.</li>
+                  <li>Contributed to White House and British Embassy modernization efforts at Schneider Electric.</li>
+                  <li>Designed and commissioned mechanical, controls, and SCADA systems at URS.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-year">2004–2008</div>
+              <div>
+                <h3>Foundational Roles — Apple, GDIT, Naval Surface Warfare Center</h3>
+                <p>Early-career experience across marketing, systems engineering, and SCADA control technologies while completing an engineering degree.</p>
+                <ul>
+                  <li>Worked on control technologies for Nimitz-class aircraft carrier systems.</li>
+                  <li>Built comfort with disciplined operational environments and technical teamwork.</li>
+                  <li>Developed a blend of technical credibility and stakeholder fluency early on.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </article>
+
+        <article class="panel clay">
+          <h2 class="section-title">Executive Summary</h2>
+          <div class="quote pressed">
+            “At the core, I enjoy turning fragmented processes and complex environments into clear strategies, practical roadmaps,
+            and measurable business outcomes.”
+          </div>
+          <div class="mini-grid" style="margin-top:18px;">
+            <div class="focus-item">
+              <strong>What stands out</strong>
+              Consistent movement from technical depth into enterprise-scale strategy without losing operational realism.
+            </div>
+            <div class="focus-item">
+              <strong>Most relevant themes</strong>
+              Asset modernization, facilities digitization, governance design, retail operations, enterprise transformation, and resilient delivery models.
+            </div>
+            <div class="focus-item">
+              <strong>Leadership signature</strong>
+              Strategic planning paired with implementation empathy — roadmaps that survive contact with procurement, cybersecurity, engineering, and operations.
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside>
+        <article class="panel clay">
+          <h2 class="section-title">Core Skill Mix</h2>
+          <div class="stack">
+            <div class="skill-row">
+              <div class="skill-head"><span>Business Strategy &amp; Planning</span><span>95%</span></div>
+              <div class="bar"><span style="width:95%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head"><span>Portfolio / Program Leadership</span><span>94%</span></div>
+              <div class="bar"><span style="width:94%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head"><span>Facilities &amp; Asset Modernization</span><span>96%</span></div>
+              <div class="bar"><span style="width:96%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head"><span>Governance &amp; Operating Models</span><span>91%</span></div>
+              <div class="bar"><span style="width:91%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head"><span>Engineering / Controls Fluency</span><span>88%</span></div>
+              <div class="bar"><span style="width:88%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head"><span>Digital Transformation</span><span>93%</span></div>
+              <div class="bar"><span style="width:93%"></span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel clay">
+          <h2 class="section-title">Top Skills</h2>
+          <div class="tag-list">
+            <span class="tag">Program Management</span>
+            <span class="tag">Information Governance</span>
+            <span class="tag">Portfolio Management</span>
+            <span class="tag">Asset Strategy</span>
+            <span class="tag">Digital Enablement</span>
+            <span class="tag">Cross-Functional Alignment</span>
+          </div>
+        </article>
+
+        <article class="panel clay">
+          <h2 class="section-title">Certifications</h2>
+          <div class="mini-grid">
+            <div class="list-card clay-soft">
+              <ul>
+                <li>Niagara 4 Technical Certification</li>
+                <li>Cyber Supply Chain Risk Management — 2 Hrs</li>
+                <li>Google Project Management Certificate</li>
+                <li>100W Industrial Control Systems</li>
+                <li>ICS Cybersecurity Practices 100W</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel clay">
+          <h2 class="section-title">Education</h2>
+          <div class="education-item">
+            <strong>University of Maryland — Robert H. Smith School of Business</strong>
+            <div class="small-note">Master of Business Administration (MBA) • 2012–2015</div>
+          </div>
+          <div class="education-item">
+            <strong>Rutgers University</strong>
+            <div class="small-note">B.S. Mechanical Engineering • 2004–2008</div>
+          </div>
+        </article>
+
+        <article class="panel clay">
+          <h2 class="section-title">Focus Areas</h2>
+          <div class="mini-grid">
+            <div class="focus-item"><strong>Retail Facilities Transformation</strong> Aligning asset portfolios, operations, and digital systems at scale.</div>
+            <div class="focus-item"><strong>Enterprise Governance</strong> Creating decision models that reduce friction across large stakeholder groups.</div>
+            <div class="focus-item"><strong>Lifecycle Visibility</strong> Improving performance, resilience, and long-term decision quality for physical assets.</div>
+            <div class="focus-item"><strong>AI &amp; Automation Enablement</strong> Translating emerging capabilities into responsible operational use cases.</div>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <footer class="footer clay-soft">
+      <span>Generated from LinkedIn PDF profile data for Christopher Tjiattas</span>
+      <span>Design style: Claymorphism • Static HTML • Single-file build</span>
+    </footer>
+  </main>
+</body>
+</html>

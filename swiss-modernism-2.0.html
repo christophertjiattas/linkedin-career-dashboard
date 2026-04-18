@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christopher Tjiattas — Swiss Modernism 2.0</title>
+  <meta name="description" content="Swiss Modernism 2.0 career dashboard for Christopher Tjiattas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --paper: #fffdf8;
+      --panel: #ffffff;
+      --line: #111111;
+      --muted: #5b5b5b;
+      --soft: #d8d8d1;
+      --accent: #2f5bea;
+      --accent-2: #ea5b2f;
+      --max: 1400px;
+      --gutter: 24px;
+      --radius: 0px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--line);
+      font-family: "Inter", sans-serif;
+    }
+    a { color: inherit; }
+    .page {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .rule { border-top: 2px solid var(--line); }
+    .thin-rule { border-top: 1px solid var(--line); }
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      padding: 18px 0 28px;
+    }
+    .topbar-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .topbar-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+      font-size: 0.9rem;
+    }
+    .topbar-links a,
+    .topbar-links span {
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+      text-decoration: none;
+    }
+    .topbar-links a:hover { border-color: var(--accent); }
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gutter);
+      padding: 32px 0 40px;
+      align-items: end;
+    }
+    .hero-name {
+      grid-column: span 7;
+    }
+    .hero-name h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 7vw, 6.3rem);
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .hero-name h1 span { color: var(--accent); display: block; }
+    .hero-meta {
+      grid-column: span 5;
+      display: grid;
+      gap: 14px;
+      align-self: stretch;
+    }
+    .meta-card {
+      display: grid;
+      gap: 8px;
+      padding: 18px 0;
+      border-top: 2px solid var(--line);
+    }
+    .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .summary-grid,
+    .content-grid,
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gutter);
+    }
+    .summary-grid { padding: 28px 0 34px; }
+    .summary-title { grid-column: span 3; }
+    .summary-copy { grid-column: span 9; font-size: 1.08rem; line-height: 1.9; max-width: 72ch; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      padding: 18px 0 34px;
+    }
+    .metric {
+      min-height: 150px;
+      padding: 16px 0;
+      border-top: 2px solid var(--line);
+      display: grid;
+      align-content: start;
+      gap: 10px;
+    }
+    .metric strong {
+      font-size: 2.4rem;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      color: var(--accent);
+    }
+    .metric span {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      padding: 18px 0 10px;
+      border-top: 2px solid var(--line);
+      margin-top: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.55rem;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+    }
+    .section-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .timeline {
+      grid-column: span 8;
+      padding-bottom: 24px;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 18px;
+      padding: 18px 0;
+      border-top: 1px solid var(--soft);
+    }
+    .time {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .timeline-item h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.5;
+    }
+    .timeline-item p,
+    .timeline-item li,
+    .side-panel p,
+    .side-panel li {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+    .timeline-item ul,
+    .side-panel ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+    }
+    .sidebar {
+      grid-column: span 4;
+      display: grid;
+      gap: 22px;
+      align-content: start;
+    }
+    .side-panel {
+      padding-top: 18px;
+      border-top: 2px solid var(--line);
+    }
+    .side-panel h3 {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .skill-list {
+      display: grid;
+      gap: 10px;
+    }
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--soft);
+      font-size: 0.95rem;
+    }
+    .skill-row:first-child { border-top: none; }
+    .focus-grid {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      padding: 16px 0 30px;
+    }
+    .focus-card {
+      border-top: 2px solid var(--line);
+      padding-top: 14px;
+    }
+    .focus-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .focus-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.94rem;
+    }
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 0 28px;
+      border-top: 2px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    @media (max-width: 1100px) {
+      .hero-name, .hero-meta, .timeline, .sidebar, .summary-title, .summary-copy, .focus-grid { grid-column: span 12; }
+      .metrics { grid-template-columns: repeat(3, 1fr); }
+      .focus-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .page { padding: 16px; }
+      .topbar { grid-template-columns: 1fr; }
+      .topbar-links { justify-content: flex-start; }
+      .metrics, .focus-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar rule">
+      <div>
+        <div class="topbar-title">Christopher Tjiattas / Swiss Modernism 2.0 / Career System</div>
+      </div>
+      <div class="topbar-links">
+        <a href="./index.html">Clay</a>
+        <a href="./sci-fi-hud.html">Sci-Fi</a>
+        <a href="https://www.linkedin.com/in/christophertjiattas" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-name">
+        <h1>Christopher <span>Tjiattas</span></h1>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-card">
+          <div class="label">Current Positioning</div>
+          <div><strong>Strategy &amp; Planning Leader for Asset Modernization</strong></div>
+          <div class="section-note">Retail facilities, real estate operations, digital transformation</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Location</div>
+          <div>Bentonville, Arkansas, United States</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Core Strength</div>
+          <div>Strategic planning with technical fluency across facilities, engineering, governance, and digitization.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-grid thin-rule">
+      <div class="summary-title">
+        <div class="label">Profile Summary</div>
+      </div>
+      <div class="summary-copy">
+        A strategy and planning leader focused on helping large, complex organizations modernize physical assets, operating models,
+        and the digital systems that support them. Career experience spans business strategy, facilities, engineering, enterprise governance,
+        and technology — with repeated success aligning cross-functional stakeholders, building scalable frameworks, and improving long-term
+        decision quality around asset performance, risk, lifecycle management, and digital enablement.
+      </div>
+    </section>
+
+    <section class="metrics thin-rule">
+      <div class="metric"><strong>$50M</strong><span>Annual global facilities technology portfolio led at District Control Systems</span></div>
+      <div class="metric"><strong>195</strong><span>Countries supported across Department of State modernization initiatives</span></div>
+      <div class="metric"><strong>40</strong><span>Active projects in 38 nations within a complex operational portfolio</span></div>
+      <div class="metric"><strong>300+</strong><span>Facilities referenced in building management systems support work</span></div>
+      <div class="metric"><strong>211+</strong><span>Asset types included in Walmart and Sam’s Club digitization roadmap</span></div>
+      <div class="metric"><strong>20+</strong><span>Years across engineering, controls, program leadership, and strategy</span></div>
+    </section>
+
+    <section class="content-grid">
+      <div class="timeline">
+        <div class="section-head"><h2>Experience</h2><span class="section-note">From engineering execution to enterprise transformation strategy</span></div>
+
+        <article class="timeline-item">
+          <div class="time">2025–Present</div>
+          <div>
+            <h3>Walmart — Senior Manager, Business Strategy – Facility Assets Digital Enablement</h3>
+            <p>Leads strategy for the digital transformation of general merchandising assets across Walmart and Sam’s Club.</p>
+            <ul>
+              <li>Defines roadmap for asset digitization across more than 211 asset types.</li>
+              <li>Builds governance across operations, compliance, legal, procurement, cybersecurity, and IT.</li>
+              <li>Advances data, automation, and responsible AI planning for facilities services.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="time">2016–2025</div>
+          <div>
+            <h3>District Control Systems LLC — Program Manager</h3>
+            <p>Led strategy, modernization planning, and portfolio governance for a global facilities technology program supporting the U.S. Department of State.</p>
+            <ul>
+              <li>Scaled portfolio from $2M to $50M with structured prioritization and vendor management.</li>
+              <li>Directed 40 active projects spanning 38 nations.</li>
+              <li>Standardized fragmented environments into secure, supportable, analytics-ready systems.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="time">2014–2016</div>
+          <div>
+            <h3>NVE, Inc. — Building Automation System Subject Matter Expert</h3>
+            <p>Co-led an O&amp;M program for Building Management Systems across 300+ facilities in 180 cities worldwide.</p>
+            <ul>
+              <li>Created standardized requirements, scopes, pricing formats, and QA/QC procedures.</li>
+              <li>Managed 20+ projects across four continents.</li>
+              <li>Delivered training programs for hundreds of Department of State employees.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="time">2014–2016</div>
+          <div>
+            <h3>Tjiattas Consulting — Project Manager</h3>
+            <p>Led product and process initiatives across client organizations using Agile and Waterfall delivery models.</p>
+            <ul>
+              <li>Managed a Gates Foundation-funded online parent-teacher engagement platform.</li>
+              <li>Introduced digital workflow systems across distributed teams.</li>
+              <li>Improved organizational structures and employee satisfaction through process redesign.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="time">2008–2014</div>
+          <div>
+            <h3>URS / Pepco Energy / Schneider Electric</h3>
+            <p>Built the technical backbone: HVAC, controls, SCADA, commissioning, automation infrastructure, and project delivery.</p>
+            <ul>
+              <li>Helped launch a new commissioning department at Pepco Energy Services.</li>
+              <li>Supported major modernization work including the White House and British Embassy.</li>
+              <li>Handled mechanical and controls design for large capital environments.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="time">2004–2008</div>
+          <div>
+            <h3>Early Roles — Apple / GDIT / Naval Surface Warfare Center</h3>
+            <p>Developed technical and professional foundations while studying engineering at Rutgers University.</p>
+            <ul>
+              <li>Worked on SCADA control technologies tied to Nimitz-class aircraft carrier systems.</li>
+              <li>Built cross-disciplinary comfort across systems engineering and stakeholder communication.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <aside class="sidebar">
+        <section class="side-panel">
+          <h3>Top Skills</h3>
+          <div class="skill-list">
+            <div class="skill-row"><span>Program Management</span><span>01</span></div>
+            <div class="skill-row"><span>Information Governance</span><span>02</span></div>
+            <div class="skill-row"><span>Portfolio Management</span><span>03</span></div>
+            <div class="skill-row"><span>Asset Strategy</span><span>04</span></div>
+            <div class="skill-row"><span>Digital Enablement</span><span>05</span></div>
+          </div>
+        </section>
+
+        <section class="side-panel">
+          <h3>Certifications</h3>
+          <ul>
+            <li>Niagara 4 Technical Certification</li>
+            <li>Cyber Supply Chain Risk Management</li>
+            <li>Google Project Management Certificate</li>
+            <li>100W Industrial Control Systems</li>
+            <li>ICS Cybersecurity Practices 100W</li>
+          </ul>
+        </section>
+
+        <section class="side-panel">
+          <h3>Education</h3>
+          <p><strong>University of Maryland — Robert H. Smith School of Business</strong><br />MBA, 2012–2015</p>
+          <p><strong>Rutgers University</strong><br />B.S. Mechanical Engineering, 2004–2008</p>
+        </section>
+
+        <section class="side-panel">
+          <h3>Operating Themes</h3>
+          <ul>
+            <li>Facilities transformation</li>
+            <li>Enterprise modernization</li>
+            <li>Cross-functional governance</li>
+            <li>Retail asset strategy</li>
+            <li>Lifecycle visibility</li>
+            <li>Decision-ready operations</li>
+          </ul>
+        </section>
+      </aside>
+
+      <div class="focus-grid">
+        <article class="focus-card"><strong>Strategic Fluency</strong><p>Comfortable with roadmaps, prioritization, business cases, and executive alignment.</p></article>
+        <article class="focus-card"><strong>Technical Credibility</strong><p>Understands the engineering, controls, cybersecurity, and implementation realities beneath the strategy.</p></article>
+        <article class="focus-card"><strong>Portfolio Scale</strong><p>Repeatedly operated in large, distributed, operationally complex environments with long planning horizons.</p></article>
+        <article class="focus-card"><strong>Governance Mindset</strong><p>Designs structured systems that reduce friction and improve decision quality across stakeholder groups.</p></article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Style: Swiss Modernism 2.0</span>
+      <span>Single-file static HTML for side-by-side comparison</span>
+    </footer>
+  </main>
+</body>
+</html>
